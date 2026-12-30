@@ -1,0 +1,210 @@
+.settings-drawer {
+  position: fixed;
+  top: calc(var(--nav-height) + 12px);
+  right: var(--gutter);
+  z-index: 70;
+  width: min(320px, calc(100vw - 2 * var(--gutter)));
+  padding: 1.35rem 1.35rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(12, 4, 4, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.985);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ease-cinema),
+    transform 0.28s var(--ease-cinema),
+    visibility 0.28s var(--ease-cinema);
+}
+
+.settings-drawer.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.15rem;
+}
+
+.settings-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+}
+
+.settings-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.settings-close:hover {
+  color: var(--color-ink-primary);
+  background: rgba(245, 239, 237, 0.08);
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.settings-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.settings-label {
+  font-size: 0.75rem;
+  color: var(--color-ink-secondary);
+}
+
+.settings-value {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 239, 237, 0.04);
+  border: 1px solid var(--color-border);
+}
+
+.settings-seg-btn {
+  padding: 0.4rem 0.25rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.settings-seg-btn:hover {
+  color: var(--color-ink-primary);
+}
+
+.settings-seg-btn.is-active {
+  background: rgba(245, 239, 237, 0.12);
+  color: var(--color-ink-primary);
+}
+
+.settings-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(245, 239, 237, 0.18);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.settings-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-ink-primary);
+  border: 2px solid var(--color-void);
+  box-shadow: 0 0 0 1px var(--color-accent);
+  transition: transform 0.18s ease;
+}
+
+.settings-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.settings-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-ink-primary);
+  border: 2px solid var(--color-void);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.2rem;
+}
+
+.settings-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(245, 239, 237, 0.14);
+  transition: background-color 0.25s ease;
+}
+
+.settings-switch.is-on {
+  background: var(--color-accent);
+}
+
+.settings-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-ink-primary);
+  transition: transform 0.24s var(--ease-cinema);
+}
+
+.settings-switch.is-on .settings-switch-thumb {
+  transform: translateX(16px);
+}
+
+.settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.settings-reset {
+  color: var(--color-ink-secondary);
+  transition: color 0.2s ease;
+}
+
+.settings-reset:hover {
+  color: var(--color-ink-primary);
+}

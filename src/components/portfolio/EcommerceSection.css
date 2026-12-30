@@ -1,0 +1,214 @@
+.ecom-feature {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(1.85rem, 4vw, 3rem);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background:
+    radial-gradient(ellipse 60% 70% at 90% 10%, rgba(201, 29, 34, 0.09) 0%, transparent 70%),
+    var(--color-surface-1);
+}
+
+.ecom-brand-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ecom-brand-name {
+  margin-top: 0.65rem;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--color-ink-primary);
+}
+
+.ecom-role {
+  margin-top: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.ecom-desc {
+  margin-top: 1.3rem;
+  font-size: var(--text-base);
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--color-ink-secondary);
+}
+
+.ecom-style-note {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.ecom-style-note strong {
+  color: var(--color-ink-secondary);
+  font-weight: 500;
+}
+
+.ecom-cta {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  background: var(--color-ink-primary);
+  color: #090303;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: transform 0.25s var(--ease-cinema), background-color 0.2s ease;
+}
+
+.ecom-cta:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.ecom-work-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 1.2rem;
+}
+
+.ecom-work-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+}
+
+.ecom-work-grid li {
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Digital Initiatives subsection */
+.initiatives-head {
+  margin-top: clamp(4rem, 8vh, 6rem);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.initiatives-title {
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: var(--color-ink-primary);
+}
+
+.initiatives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.initiative-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem 1.5rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-1);
+  transition: border-color 0.25s ease, transform 0.3s var(--ease-cinema);
+}
+
+.initiative-card:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-3px);
+}
+
+.initiative-cat {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-blue);
+}
+
+.initiative-name {
+  margin-top: 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--color-ink-primary);
+}
+
+.initiative-desc {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  flex: 1;
+}
+
+.initiative-tags {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.initiative-footer {
+  margin-top: 1.35rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.initiative-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-ink-primary);
+  transition: color 0.2s ease;
+}
+
+.initiative-link:hover {
+  color: var(--color-accent-blue);
+}
+
+@media (max-width: 1024px) {
+  .ecom-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .initiatives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ecom-work-grid,
+  .initiatives-grid {
+    grid-template-columns: 1fr;
+  }
+}

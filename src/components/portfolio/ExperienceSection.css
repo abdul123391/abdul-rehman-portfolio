@@ -1,0 +1,104 @@
+.exp-timeline {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: clamp(2rem, 4vh, 2.75rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.exp-period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-location {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.exp-org {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-primary);
+}
+
+.exp-role {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.exp-desc {
+  margin-top: 1rem;
+  font-size: var(--text-base);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  max-width: 60ch;
+}
+
+.exp-cert-slot {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 4px;
+  border: 1px dashed var(--color-border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.exp-cert-link {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(245, 239, 237, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.exp-cert-link:hover {
+  border-color: var(--color-accent-blue-border);
+  background: rgba(106, 169, 245, 0.09);
+}
+
+@media (max-width: 820px) {
+  .exp-item {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}

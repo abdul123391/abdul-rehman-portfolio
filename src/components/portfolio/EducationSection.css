@@ -1,0 +1,103 @@
+.education-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.education-card {
+  position: relative;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-1);
+}
+
+.education-degree {
+  margin-top: 0.75rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--color-ink-primary);
+}
+
+.education-dept {
+  margin-top: 0.45rem;
+  font-size: var(--text-base);
+  font-weight: 300;
+  color: var(--color-ink-secondary);
+}
+
+.education-meta-row {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.education-meta-val {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.education-note {
+  margin-top: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.education-areas-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.education-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-border);
+}
+
+.education-area {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 1rem 1.15rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.education-area:hover {
+  color: var(--color-ink-primary);
+  border-bottom-color: var(--color-border-strong);
+}
+
+.education-area-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-accent-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  .education-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .education-areas {
+    grid-template-columns: 1fr;
+  }
+}

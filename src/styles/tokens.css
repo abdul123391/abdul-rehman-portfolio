@@ -1,0 +1,54 @@
+:root {
+  /* Palette tuned directly to the obsidian-and-crimson darkroom frames */
+  --color-void: #070101;
+  --color-surface-0: #0c0404;
+  --color-surface-1: #130808;
+  --color-surface-2: #1c0d0d;
+
+  --color-ink-primary: #f5efed;
+  --color-ink-secondary: rgba(245, 239, 237, 0.68);
+  --color-ink-muted: rgba(245, 239, 237, 0.56);
+  --color-ink-faint: rgba(245, 239, 237, 0.2);
+
+  /* Single restrained crimson accent echoing the frame rim light */
+  --color-accent: #c91d22;
+  --color-accent-soft: rgba(201, 29, 34, 0.24);
+  --color-accent-muted: rgba(201, 29, 34, 0.55);
+
+  /* Subtle electric-blue technical accent for engineering diagrams & metadata */
+  --color-accent-blue: #6aa9f5;
+  --color-accent-blue-soft: rgba(106, 169, 245, 0.14);
+  --color-accent-blue-border: rgba(106, 169, 245, 0.34);
+
+  --color-border: rgba(245, 239, 237, 0.09);
+  --color-border-strong: rgba(245, 239, 237, 0.16);
+  --color-grid-line: rgba(245, 239, 237, 0.032);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale */
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-lg: 1.0625rem;   /* 17px */
+  --text-xl: clamp(1.35rem, 2.2vw, 1.85rem);
+  --text-display: clamp(2.4rem, 5.2vw, 4.75rem);
+  --text-chapter: clamp(2rem, 4.1vw, 3.65rem);
+
+  /* Layout */
+  --nav-height: 64px;
+  --container-max: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Motion */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Radii */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+}

@@ -1,0 +1,99 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.about-lead {
+  margin-top: 1.15rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 300;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-primary);
+  max-width: 28ch;
+}
+
+.about-paragraphs {
+  margin-top: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  font-size: var(--text-base);
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--color-ink-secondary);
+  max-width: 58ch;
+}
+
+/* Technical schematic visual card (no fake portrait) */
+.about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-schematic {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: linear-gradient(180deg, rgba(16, 7, 7, 0.72) 0%, rgba(9, 3, 3, 0.88) 100%);
+  overflow: hidden;
+}
+
+.about-schematic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.about-schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+.about-fact {
+  padding: 1.15rem 1.2rem;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-fact-value {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--color-ink-primary);
+  line-height: 1.35;
+}
+
+@media (max-width: 960px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-lead {
+    max-width: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+}

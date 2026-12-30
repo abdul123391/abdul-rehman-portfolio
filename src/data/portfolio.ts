@@ -116,7 +116,7 @@ export const PORTFOLIO_DATA = {
     currentStatus: '7th Semester',
     batch: '233',
     // Editable optional fields — leave `null` until you want them displayed
-    institution: null as string | null,
+    institution: 'Capital University of Science and Technology (CUST)' as string | null,
     expectedGraduation: null as string | null,
     gpa: null as string | null,
     awards: [] as string[],
@@ -557,10 +557,10 @@ export const PORTFOLIO_DATA = {
     headingAccent: 'Together',
     supportingText:
       "I'm open to engineering internships, industrial opportunities, technical collaborations, e-commerce projects and technology-based solutions.",
-    // Add your real URLs/paths here — buttons only activate when non-null!
-    email: null as string | null,          // e.g. 'your.email@example.com'
-    linkedinUrl: null as string | null,    // e.g. 'https://linkedin.com/in/your-handle'
-    githubUrl: null as string | null,      // e.g. 'https://github.com/your-handle'
+    // Add your real URLs/paths here — buttons only render when non-null.
+    email: 'a.rehman14ao@gmail.com' as string | null,
+    linkedinUrl: 'https://www.linkedin.com/in/abdul-rehman-620b06253' as string | null,
+    githubUrl: 'https://github.com/abdul123391' as string | null,
     portfolioUrl: 'https://abdul-rehman-eng-portfolio.ai.studio/' as string | null,
     resumePdfPath: null as string | null,  // e.g. '/resume/Abdul-Rehman-CV.pdf'
   },
@@ -580,7 +580,7 @@ export function getActiveContactLinks(): ContactLinkItem[] {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      value: contact.linkedinUrl,
+      value: contact.linkedinUrl ? 'linkedin.com/in/abdul-rehman-620b06253' : null,
       href: contact.linkedinUrl,
       external: true,
       configHint: 'contact.linkedinUrl',
@@ -588,7 +588,7 @@ export function getActiveContactLinks(): ContactLinkItem[] {
     {
       id: 'github',
       label: 'GitHub',
-      value: contact.githubUrl,
+      value: contact.githubUrl ? 'github.com/abdul123391' : null,
       href: contact.githubUrl,
       external: true,
       configHint: 'contact.githubUrl',

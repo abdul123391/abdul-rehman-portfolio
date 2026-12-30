@@ -25,8 +25,11 @@ export function ExperienceSection() {
           {PORTFOLIO_DATA.experience.map((item) => (
             <article key={item.id} className="exp-item">
               <div className="exp-meta">
-                <span className="exp-period">{item.period ?? 'Dates editable'}</span>
+                {item.period && <span className="exp-period">{item.period}</span>}
                 {item.location && <span className="exp-location">{item.location}</span>}
+                {!item.period && !item.location && (
+                  <span className="exp-location">Industry Internship</span>
+                )}
               </div>
 
               <div>
@@ -34,7 +37,7 @@ export function ExperienceSection() {
                 <p className="exp-role">{item.role}</p>
                 <p className="exp-desc">{item.description}</p>
 
-                {item.certificateUrl ? (
+                {item.certificateUrl && (
                   <a
                     href={item.certificateUrl}
                     target="_blank"
@@ -44,11 +47,6 @@ export function ExperienceSection() {
                     <FileText size={13} strokeWidth={1.6} aria-hidden="true" />
                     <span>View Certificate</span>
                   </a>
-                ) : (
-                  <div className="exp-cert-slot">
-                    <FileText size={12} strokeWidth={1.6} aria-hidden="true" />
-                    <span>{item.certificateLabel}</span>
-                  </div>
                 )}
               </div>
             </article>

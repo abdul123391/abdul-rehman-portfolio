@@ -12,9 +12,7 @@ const ICON_MAP = {
 
 export function ContactSection() {
   const { contact, personal } = PORTFOLIO_DATA
-  const links = getActiveContactLinks()
-  const activeLinks = links.filter((item) => Boolean(item.href))
-  const pendingLinks = links.filter((item) => !item.href)
+  const activeLinks = getActiveContactLinks().filter((item) => Boolean(item.href))
 
   return (
     <section
@@ -41,48 +39,39 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div>
-            <div className="contact-panel">
-              {activeLinks.map((item) => {
-                const Icon = ICON_MAP[item.id as keyof typeof ICON_MAP] ?? Globe
-                return (
-                  <div key={item.id} className="contact-row contact-row--active">
-                    <div className="contact-row-label">
-                      <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
-                      <span>{item.label}</span>
+          <div className="contact-panel">
+            {activeLinks.map((item) => {
+              const Icon = ICON_MAP[item.id as keyof typeof ICON_MAP] ?? Globe
+              const actionLabel =
+                item.id === 'cv'
+                  ? 'Download PDF'
+                  : item.id === 'email'
+                    ? 'Send Email'
+                    : 'Open'
+              return (
+                <div key={item.id} className="contact-row contact-row--active">
+                  <div className="contact-row-label">
+                    <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <div className="contact-row-text">
+                      <span className="contact-row-title">{item.label}</span>
+                      {item.value && (
+                        <span className="contact-row-value">{item.value}</span>
+                      )}
                     </div>
-                    <a
-                      id={`contact-link-${item.id}`}
-                      href={item.href!}
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noreferrer' : undefined}
-                      className="contact-row-action"
-                    >
-                      <span>{item.id === 'cv' ? 'Download PDF' : 'Open'}</span>
-                      <ArrowUpRight size={12} strokeWidth={1.7} aria-hidden="true" />
-                    </a>
                   </div>
-                )
-              })}
-
-              {pendingLinks.map((item) => {
-                const Icon = ICON_MAP[item.id as keyof typeof ICON_MAP] ?? Globe
-                return (
-                  <div key={item.id} className="contact-row">
-                    <div className="contact-row-label contact-row-label--muted">
-                      <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </div>
-                    <span className="contact-row-hint">Editable: {item.configHint}</span>
-                  </div>
-                )
-              })}
-            </div>
-
-            <p className="contact-config-note">
-              Only verified, configured links render as active buttons. Add your email,
-              LinkedIn, GitHub, or PDF resume path inside <code>src/data/portfolio.ts</code>.
-            </p>
+                  <a
+                    id={`contact-link-${item.id}`}
+                    href={item.href!}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noreferrer' : undefined}
+                    className="contact-row-action"
+                  >
+                    <span>{actionLabel}</span>
+                    <ArrowUpRight size={12} strokeWidth={1.7} aria-hidden="true" />
+                  </a>
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>

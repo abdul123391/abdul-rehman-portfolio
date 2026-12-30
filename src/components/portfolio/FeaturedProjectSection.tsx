@@ -200,7 +200,7 @@ export function FeaturedProjectSection() {
             )}
 
             <div className="fyp-visual-caption">
-              <span>Conceptual engineering illustration — replaceable with prototype photos</span>
+              <span>Conceptual hardware architecture diagram</span>
               <span>Solid: Hardware Base · Dashed: Planned</span>
             </div>
           </div>

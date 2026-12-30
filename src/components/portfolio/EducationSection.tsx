@@ -37,7 +37,7 @@ export function EducationSection() {
                   <p className="education-meta-val">{education.batch}</p>
                 </div>
                 {education.institution && (
-                  <div>
+                  <div style={{ gridColumn: '1 / -1' }}>
                     <p className="mono-label">Institution</p>
                     <p className="education-meta-val">{education.institution}</p>
                   </div>
@@ -55,13 +55,6 @@ export function EducationSection() {
                   </div>
                 )}
               </div>
-
-              {(!education.institution || !education.expectedGraduation || !education.gpa) && (
-                <p className="education-note">
-                  Institution name, GPA, and graduation date remain editable in{' '}
-                  <code>src/data/portfolio.ts</code>.
-                </p>
-              )}
             </div>
           </div>
 
